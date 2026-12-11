@@ -6,6 +6,10 @@ Nexora Drive is a full-stack personal file storage and sharing application built
 
 It allows users to securely upload, organise, download and share files through a modern, responsive interface.
 
+## Live Demo
+
+[Launch Nexora Drive](https://nexora-drive.onrender.com/)
+
 ## Features
 
 - User registration, login and logout
