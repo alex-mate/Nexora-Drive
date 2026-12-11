@@ -1,0 +1,10 @@
+<aside class="sidebar">
+    <%- include("brand") %>
+    <a class="button primary" href="/upload">Upload file</a>
+    <nav aria-label="Main navigation">
+        <a class="nav-link <%= active === 'home' ? 'active' : '' %>" href="/">Workspace</a>
+        <a class="nav-link <%= active === 'folders' ? 'active' : '' %>" href="/folders">My folders &amp; files</a>
+        <a class="nav-link" href="/folders/new">Create folder</a>
+    </nav>
+    <div class="sidebar-bottom"><p>PERSONAL WORKSPACE</p><form action="/logout" method="POST"><button class="button secondary" type="submit">Log out</button></form></div>
+</aside>

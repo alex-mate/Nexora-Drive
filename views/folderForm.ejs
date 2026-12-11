@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: folder ? "Rename folder" : "Create folder", mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<div class="panel"><p class="eyebrow">FOLDER MANAGEMENT</p><h1><%= folder ? "Rename folder" : "Create folder" %></h1><p class="lead">Give your folder a clear, memorable name.</p><%- include("partials/error", { errors }) %><form class="stack" action="<%= folder ? `/folders/${folder.id}/rename` : '/folders/new' %>" method="POST"><label for="name">Folder name</label><input id="name" name="name" type="text" value="<%= name %>" required><div class="actions"><button class="button primary" type="submit"><%= folder ? "Save name" : "Create folder" %></button><a class="button secondary" href="<%= folder ? `/folders/${folder.id}` : '/folders' %>">Cancel</a></div></form></div>
+<%- include("partials/footer") %>
+</main></div></body></html>

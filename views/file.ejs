@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: file.name, mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<a class="back" href="/folders">My folders &amp; files</a><% if (file.folderId) { %> <a class="back" href="/folders/<%= file.folderId %>">Back to folder</a><% } %><div class="panel"><p class="eyebrow">FILE DETAILS</p><h1><%= file.name %></h1><dl class="details"><dt>Name</dt><dd><%= file.name %></dd><dt>Size</dt><dd><%= file.size %> bytes</dd><dt>Uploaded</dt><dd><time datetime="<%= file.uploadedAt.toISOString() %>"><%= file.uploadedAt.toISOString() %></time></dd></dl><form action="/files/<%= file.id %>/download" method="GET"><button class="button primary" type="submit">Download file</button></form></div>
+<%- include("partials/footer") %>
+</main></div></body></html>

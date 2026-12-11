@@ -1,0 +1,8 @@
+<%- include("partials/head", { title: "My folders and files", mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<p class="eyebrow">PERSONAL STORAGE</p><div class="page-heading"><div><h1>My folders &amp; files</h1><p class="lead">Everything in your workspace, organised your way.</p></div><div class="actions"><a class="button secondary" href="/folders/new">New folder</a><a class="button primary" href="/upload">Upload file</a></div></div>
+<section><div class="section-heading"><h2>Folders</h2><span class="count"><%= folders.length %></span></div>
+<% if (folders.length) { %><div class="folder-grid"><% folders.forEach(folder => { %><a class="folder-card" href="/folders/<%= folder.id %>"><svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><strong><%= folder.name %></strong><span>Folder</span></a><% }); %></div><% } else { %><div class="empty">No folders yet. Create a folder to organise your files.</div><% } %></section>
+<section><div class="section-heading"><h2>Files without a folder</h2><span class="count"><%= files.length %></span></div><%- include("partials/files", { files }) %></section>
+<%- include("partials/footer") %>
+</main></div></body></html>

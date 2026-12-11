@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: shareLink.folder.name, mode: "shared" }) %>
+<div class="public-shell"><header><%- include("partials/brand") %></header><main class="public-content">
+<div class="panel shared-panel"><p class="eyebrow">SHARED FOLDER</p><h1><%= shareLink.folder.name %></h1><p class="lead">Link expires: <time datetime="<%= shareLink.expiresAt.toISOString() %>"><%= shareLink.expiresAt.toISOString() %></time></p><% if (files.length) { %><div class="file-list"><% files.forEach(file => { %><div class="shared-row"><strong><%= file.name %></strong><form action="/share/<%= encodeURIComponent(shareLink.token) %>/files/<%= file.id %>/download" method="GET"><button class="button secondary" type="submit" aria-label="Download <%= file.name %>">Download</button></form></div><% }); %></div><% } else { %><div class="empty">No files in this folder.</div><% } %></div>
+<%- include("partials/footer") %>
+</main></div></body></html>

@@ -1,0 +1,9 @@
+<%- include("partials/head", { title: "Workspace", mode: user ? "workspace" : "landing" }) %>
+<% if (user) { %>
+<div class="shell"><%- include("partials/sidebar", { active: "home" }) %><main class="content">
+<p class="eyebrow">YOUR WORKSPACE</p><h1>Welcome back, <%= user.username %>.</h1><p class="lead">Your files. Your space. Your control.</p>
+<div class="welcome-grid"><a class="feature" href="/folders"><span class="feature-tag">01 / ORGANISE</span><h2>My folders &amp; files</h2><p>Browse your personal storage and manage your folders.</p><span class="button secondary">Open workspace</span></a><a class="feature" href="/upload"><span class="feature-tag">02 / STORE</span><h2>Upload a file</h2><p>Keep your documents and everyday files in one place.</p><span class="button primary">Upload file</span></a></div>
+<%- include("partials/footer") %></main></div>
+<% } else { %>
+<div class="public-shell"><header><%- include("partials/brand") %><a class="button secondary" href="/login">Log in</a></header><main class="public-content landing-main"><section class="hero"><p class="eyebrow">A SPACE OF YOUR OWN</p><h1>Your files.<br>Your space.<br><em>Your control.</em></h1><p class="lead">Organise, store and share your files in one simple workspace.</p><div class="actions"><a class="button primary" href="/register">Create account</a><a class="button secondary" href="/login">Log in</a></div></section><%- include("partials/footer") %></main></div>
+<% } %></body></html>

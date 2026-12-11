@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: "Upload", mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<div class="panel"><p class="eyebrow">FILE STORAGE</p><h1><%= folder ? `Upload to ${folder.name}` : "Upload file" %></h1><p class="lead">Choose a file from your device. Maximum size: 5 MB.</p><form class="stack" action="<%= folder ? `/folders/${folder.id}/upload` : '/upload' %>" method="POST" enctype="multipart/form-data"><label for="file">File</label><div class="file-picker"><input id="file" type="file" name="file" required></div><div class="actions"><button class="button primary" type="submit">Upload</button><a class="button secondary" href="<%= folder ? `/folders/${folder.id}` : '/folders' %>">Cancel</a></div></form></div>
+<%- include("partials/footer") %>
+</main></div></body></html>

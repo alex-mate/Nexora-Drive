@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: "Delete folder", mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<div class="panel"><p class="eyebrow">FOLDER MANAGEMENT</p><h1>Delete “<%= folder.name %>”?</h1><p class="lead">The folder will be deleted. Its files will remain in your account under “Files without a folder”.</p><form class="actions" action="/folders/<%= folder.id %>/delete" method="POST"><button class="button danger" type="submit">Delete folder</button><a class="button secondary" href="/folders/<%= folder.id %>">Cancel</a></form></div>
+<%- include("partials/footer") %>
+</main></div></body></html>

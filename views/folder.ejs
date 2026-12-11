@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: folder.name, mode: "workspace" }) %>
+<div class="shell"><%- include("partials/sidebar", { active: "folders" }) %><main class="content">
+<a class="back" href="/folders">My folders &amp; files</a><div class="page-heading"><div><p class="eyebrow">FOLDER</p><h1><%= folder.name %></h1><p class="lead">Manage the files in this folder.</p></div><div class="actions"><a class="button primary" href="/folders/<%= folder.id %>/upload">Upload file</a><a class="button secondary" href="/folders/<%= folder.id %>/share">Share</a><a class="button secondary" href="/folders/<%= folder.id %>/rename">Rename</a><a class="button danger" href="/folders/<%= folder.id %>/delete">Delete</a></div></div><section><div class="section-heading"><h2>Files</h2><span class="count"><%= files.length %></span></div><%- include("partials/files", { files }) %></section>
+<%- include("partials/footer") %>
+</main></div></body></html>

@@ -1,0 +1,5 @@
+<%- include("partials/head", { title: 'Log in', mode: "auth" }) %>
+<div class="public-shell"><header><%- include("partials/brand") %></header><main class="public-content">
+<div class="panel auth-panel"><p class="eyebrow">PERSONAL WORKSPACE</p><h1>Log in</h1><p class="lead">Access your personal storage.</p><%- include("partials/error", { errors }) %><form class="stack" action="/login" method="POST"><label for="username">Username</label><input id="username" name="username" type="text" minlength="1"  autocomplete="username" required><label for="password">Password</label><input id="password" name="password" type="password" minlength="6" autocomplete="current-password" required><button class="button primary" type="submit">Log in</button></form><p class="auth-switch">New to Nexora Drive? <a href="/register">Create account</a></p></div>
+<%- include("partials/footer") %>
+</main></div></body></html>
